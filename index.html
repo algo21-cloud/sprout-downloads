@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sprout — download &amp; play</title>
+<meta name="description" content="Sprout — a soulful, player-built 2D sandbox MMO. Download for Mac or Windows and build a world with friends." />
+<meta name="color-scheme" content="dark" />
+<style>
+  :root{
+    --bg0:#0e1f14; --bg1:#16291b; --panel:#1c3322; --panel2:#214029;
+    --green:#7ed492; --green-dim:#5fae74; --leaf:#9be8a8; --gold:#ffd98a;
+    --ink:#eaf6ec; --muted:#a7c3ad; --line:rgba(158,221,170,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); line-height:1.55;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1f3d28 0%, rgba(31,61,40,0) 60%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 100%);
+    background-attachment:fixed; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:56px 22px 72px}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:13px; letter-spacing:.04em;
+    color:var(--leaf); background:rgba(126,212,146,.10); border:1px solid var(--line);
+    padding:6px 12px; border-radius:999px; text-transform:uppercase; font-weight:600}
+  h1{font-size:clamp(44px,9vw,76px); margin:18px 0 6px; letter-spacing:-.02em; line-height:1.02}
+  .leaf{filter:drop-shadow(0 4px 10px rgba(126,212,146,.35))}
+  .tag{font-size:clamp(17px,3.4vw,21px); color:var(--muted); max-width:30ch; margin:0 0 6px}
+  .sub{color:var(--green-dim); font-size:14px; margin-top:2px}
+  .downloads{display:flex; flex-wrap:wrap; gap:14px; margin:30px 0 8px}
+  .btn{flex:1 1 240px; text-decoration:none; color:#0e1f14; background:linear-gradient(180deg,var(--leaf),var(--green-dim));
+    border-radius:16px; padding:18px 20px; display:flex; align-items:center; gap:14px;
+    box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); transition:transform .12s ease, filter .12s ease}
+  .btn:hover{transform:translateY(-2px); filter:brightness(1.05)}
+  .btn .ico{font-size:30px; line-height:1}
+  .btn b{display:block; font-size:18px; letter-spacing:-.01em}
+  .btn span{display:block; font-size:12.5px; color:#15351f; opacity:.8; font-weight:600}
+  .note{color:var(--muted); font-size:13px; margin:6px 2px 0}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line);
+    border-radius:18px; padding:24px 24px 22px; margin-top:34px}
+  .card h2{margin:0 0 4px; font-size:20px}
+  .card .lead{color:var(--muted); margin:0 0 16px; font-size:14.5px}
+  ol.steps{list-style:none; counter-reset:s; margin:0; padding:0}
+  ol.steps li{counter-increment:s; position:relative; padding:10px 0 10px 46px; border-top:1px solid var(--line)}
+  ol.steps li:first-child{border-top:none}
+  ol.steps li::before{content:counter(s); position:absolute; left:0; top:9px; width:30px; height:30px;
+    background:rgba(126,212,146,.14); border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--leaf); font-weight:700; font-size:14px}
+  ol.steps b{color:var(--ink)}
+  a.link{color:var(--leaf); text-decoration:none; border-bottom:1px solid rgba(126,212,146,.4)}
+  a.link:hover{border-bottom-color:var(--leaf)}
+  details{margin-top:14px; border-top:1px solid var(--line); padding-top:12px}
+  details summary{cursor:pointer; color:var(--leaf); font-weight:600; font-size:14.5px; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ "; color:var(--green-dim)}
+  details[open] summary::before{content:"▾ "}
+  .os{margin:12px 0 2px; font-weight:700; color:var(--ink); font-size:14px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:rgba(0,0,0,.28);
+    border:1px solid var(--line); border-radius:8px; padding:2px 7px; font-size:12.5px; color:var(--leaf)}
+  p.tip{color:var(--muted); font-size:13.5px; margin:6px 0}
+  .fineprint{color:#7d9a85; font-size:12.5px; margin-top:30px; text-align:center}
+  footer{margin-top:18px; text-align:center; color:#6f8c77; font-size:12px}
+  footer .seed{font-size:16px}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge">🌱 Early build · play with friends</div>
+    <h1><span class="leaf">🌱</span> Sprout</h1>
+    <p class="tag">A soulful, player-built 2D sandbox MMO. Plant, mine, build, and climb — together.</p>
+
+    <div class="downloads">
+      <a class="btn" href="https://github.com/algo21-cloud/sprout-downloads/releases/latest/download/Sprout-macOS.zip">
+        <span class="ico">🍎</span>
+        <span><b>Download for Mac</b><span>Apple Silicon &amp; Intel · always latest</span></span>
+      </a>
+      <a class="btn" href="https://github.com/algo21-cloud/sprout-downloads/releases/latest/download/Sprout-Windows.zip">
+        <span class="ico">🪟</span>
+        <span><b>Download for Windows</b><span>Windows 10 / 11 · always latest</span></span>
+      </a>
+    </div>
+    <p class="note">Free · no account · unzip and play. Each link always serves the newest build.</p>
+
+    <section class="card">
+      <h2>Play with a friend — about 2 minutes 🌍</h2>
+      <p class="lead">Sprout worlds are shared. One of you hosts, the other joins — over a free private tunnel.</p>
+      <ol class="steps">
+        <li><b>Both install Tailscale</b> (a free, private connection between your two computers): <a class="link" href="https://tailscale.com/download">tailscale.com/download</a>. Sign in on both with the same login.</li>
+        <li><b>One of you opens Sprout</b> → <b>Host a World</b>. The screen shows an address (an IP). Send it to your friend.</li>
+        <li><b>The other opens Sprout</b> → <b>Join a Friend</b> → paste that address → Connect.</li>
+        <li><b>You're in one world together</b> — walk over, build side by side, watch each other mine. 🪓</li>
+      </ol>
+      <details>
+        <summary>First time opening it? (do this once)</summary>
+        <p class="os">🍎 Mac</p>
+        <p class="tip">macOS guards apps from outside the App Store. <b>Right-click</b> (or Control-click) <b>Sprout</b> → <b>Open</b> → <b>Open</b> again. You only do this the first time.</p>
+        <p class="tip">If it still won't open, open Terminal and run: <span class="mono">xattr -dr com.apple.quarantine /path/to/Sprout.app</span></p>
+        <p class="os">🪟 Windows</p>
+        <p class="tip">If Windows shows a blue “Windows protected your PC” box, click <b>More info</b> → <b>Run anyway</b>. (It’s just unsigned — it’s safe.)</p>
+      </details>
+    </section>
+
+    <p class="fineprint">This is an early build under active development — expect rough edges. Your saves are stored locally on your own computer; there’s no account and nothing is uploaded.</p>
+    <footer><span class="seed">🌱</span><br/>Made with care. Sprout.</footer>
+  </main>
+</body>
+</html>
